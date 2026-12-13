@@ -1,0 +1,51 @@
+# Generated / local-only files
+
+# Local credentials and per-machine configuration
+.env
+.env.*
+!.env.example
+
+## Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+## Web IDE runtime / generated
+web-ide/.work/
+web-ide/workspace/
+web-ide/backend/dos/*.img
+!web-ide/backend/dos/README.md
+web-ide/backend/repro.py
+web-ide/frontend/public/v86/*
+!web-ide/frontend/public/v86/README.md
+web-ide/frontend/public/monaco/
+web-ide/frontend/test-results/
+web-ide/frontend/playwright-report/
+
+## Node / Next.js
+node_modules/
+.next/
+out/
+dist/
+coverage/
+.turbo/
+*.tsbuildinfo
+
+## Test artifacts
+*.log
+*.COM
+*.com
+BEST.DAT
+
+## Misc junk
+*.tmp
+*:Zone.Identifier
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
+plan.md

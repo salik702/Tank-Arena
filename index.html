@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101719" />
+    <meta
+      name="description"
+      content="Ironfront is a tactical tank combat game. Command your tank, break through enemy armor, and survive the arena."
+    />
+    <title>Ironfront — Tank Arena</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Ironfront home">
+          <span class="brand-mark" aria-hidden="true">IF</span>
+          <span>IRONFRONT <small>ARMORED OPERATIONS</small></span>
+        </a>
+        <div class="topbar-actions">
+          <span class="connection"><i></i> SIMULATION READY</span>
+          <button id="sound-toggle" class="icon-button" type="button" aria-label="Toggle sound">
+            SOUND ON
+          </button>
+          <button id="pause-button" class="icon-button" type="button" hidden>PAUSE</button>
+        </div>
+      </header>
+
+      <section class="game-frame" aria-label="Ironfront game">
+        <div class="game-caption">
+          <span id="mission-label">FIELD COMMAND // STANDBY</span>
+          <span id="clock-label">00:00</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="arena" width="960" height="600" aria-label="Tank arena battlefield"></canvas>
+          <section id="overlay" class="overlay" aria-live="polite"></section>
+          <div id="touch-controls" class="touch-controls" hidden aria-label="Touch controls">
+            <div class="touch-pad" aria-label="Movement">
+              <button type="button" data-touch-key="arrowup" aria-label="Move up">↑</button>
+              <button type="button" data-touch-key="arrowleft" aria-label="Move left">←</button>
+              <button type="button" data-touch-key="arrowdown" aria-label="Move down">↓</button>
+              <button type="button" data-touch-key="arrowright" aria-label="Move right">→</button>
+            </div>
+            <div class="touch-actions">
+              <button type="button" data-touch-key=" " class="touch-fire">FIRE</button>
+              <button type="button" data-touch-action="dash">DASH</button>
+              <button type="button" data-touch-action="weapon">WEAPON</button>
+            </div>
+          </div>
+          <aside id="hud" class="hud" hidden>
+            <div class="hud-top">
+              <div class="hud-stat health-stat">
+                <span class="hud-label">ARMOR</span>
+                <div class="meter"><i id="health-bar"></i></div>
+                <b id="health-value">100</b>
+              </div>
+              <div class="hud-stat">
+                <span class="hud-label">MISSION SCORE</span>
+                <b id="score-value">000000</b>
+              </div>
+              <div class="hud-stat">
+                <span class="hud-label">SECTOR</span>
+                <b id="level-value">01</b>
+              </div>
+            </div>
+            <div id="boss-hud" class="boss-hud" hidden>
+              <div><span>HOSTILE COMMAND TANK</span><b id="boss-health-value">100%</b></div>
+              <div class="meter boss-meter"><i id="boss-health-bar"></i></div>
+            </div>
+            <div class="hud-bottom">
+              <span id="weapon-value">WEAPON / STANDARD</span>
+              <span id="power-value">NO ACTIVE SYSTEM</span>
+              <span id="dash-value">DASH / READY</span>
+            </div>
+          </aside>
+        </div>
+        <footer class="frame-footer">
+          <span><kbd>W A S D</kbd> / <kbd>ARROWS</kbd> MOVE</span>
+          <span><kbd>SPACE</kbd> FIRE</span>
+          <span><kbd>C</kbd> SWITCH WEAPON</span>
+          <span><kbd>X</kbd> DASH</span>
+          <span><kbd>ESC</kbd> PAUSE</span>
+        </footer>
+      </section>
+      <p class="page-note">A self-contained browser game. No account, downloads, or network connection required.</p>
+    </main>
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>

@@ -1,0 +1,297 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Code", "Cascadia Mono", "JetBrains Mono", Consolas,
+    "SFMono-Regular", ui-monospace, monospace;
+
+  --color-ink-950: #070a08;
+  --color-ink-900: #0a0f0b;
+  --color-ink-850: #0e1410;
+  --color-ink-800: #121a14;
+  --color-ink-750: #172119;
+  --color-ink-700: #1e2a21;
+  --color-ink-650: #263429;
+  --color-ink-600: #2e3f32;
+  --color-ink-500: #3f5445;
+  --color-ink-400: #5e7665;
+  --color-ink-300: #84988a;
+  --color-ink-200: #b3c3b7;
+  --color-ink-100: #dbe5dd;
+
+  --color-lime-glow: #a8e05f;
+  --color-lime-dim: #6f9b3c;
+  --color-amber-glow: #e8b45c;
+  --color-cyan-glow: #6fc3cb;
+  --color-red-glow: #e2705f;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-ink-950);
+  color: var(--color-ink-100);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+::selection {
+  background: rgba(168, 224, 95, 0.24);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-ink-600) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--color-ink-600);
+  border: 3px solid transparent;
+  background-clip: content-box;
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ink-500);
+  background-clip: content-box;
+}
+
+/* ------------------------------------------------------------------ v86 */
+
+.v86-screen {
+  position: relative;
+  background: #000;
+  overflow: hidden;
+}
+
+.v86-screen > div {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  white-space: pre;
+}
+
+.v86-screen canvas {
+  width: 100% !important;
+  height: 100% !important;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  display: block;
+}
+
+.v86-screen:focus {
+  outline: none;
+}
+
+.crt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.16) 0px,
+    rgba(0, 0, 0, 0.16) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  opacity: 0.28;
+}
+
+.crt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 11;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 55%,
+    rgba(0, 0, 0, 0.35) 100%
+  );
+}
+
+/* Keep the guest screen usable when it leaves the narrow emulator sidebar. */
+.ta-fullscreen,
+.ta-fullscreen:fullscreen {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 1000 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-width: none !important;
+  aspect-ratio: auto !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+.ta-fullscreen:fullscreen {
+  background: #000;
+}
+
+/* --------------------------------------------------------------- editor */
+
+.monaco-editor,
+.monaco-editor .margin,
+.monaco-editor-background {
+  background-color: #0a0f0b !important;
+}
+
+.monaco-editor .line-numbers {
+  color: #3f5445 !important;
+}
+
+.monaco-editor .current-line ~ .line-numbers {
+  color: #a8e05f !important;
+}
+
+/* ------------------------------------------------------------ markdown */
+
+.doc-preview {
+  color: var(--color-ink-200);
+  font-size: 13.5px;
+  line-height: 1.7;
+  max-width: 78ch;
+}
+
+.doc-preview h1,
+.doc-preview h2,
+.doc-preview h3 {
+  color: var(--color-ink-100);
+  font-family: var(--font-mono);
+  letter-spacing: -0.01em;
+  margin: 1.6em 0 0.6em;
+}
+
+.doc-preview h1 {
+  font-size: 1.45rem;
+}
+
+.doc-preview h2 {
+  font-size: 1.15rem;
+  border-bottom: 1px solid var(--color-ink-700);
+  padding-bottom: 0.35em;
+}
+
+.doc-preview h3 {
+  font-size: 0.98rem;
+}
+
+.doc-preview p,
+.doc-preview ul,
+.doc-preview ol,
+.doc-preview table {
+  margin: 0.7em 0;
+}
+
+.doc-preview ul,
+.doc-preview ol {
+  padding-left: 1.4em;
+}
+
+.doc-preview ul {
+  list-style: disc;
+}
+
+.doc-preview ol {
+  list-style: decimal;
+}
+
+.doc-preview a {
+  color: var(--color-lime-glow);
+}
+
+.doc-preview code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--color-ink-800);
+  border: 1px solid var(--color-ink-700);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+
+.doc-preview pre {
+  background: var(--color-ink-900);
+  border: 1px solid var(--color-ink-700);
+  border-radius: 8px;
+  padding: 14px 16px;
+  overflow: auto;
+}
+
+.doc-preview pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.doc-preview table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.doc-preview th,
+.doc-preview td {
+  border: 1px solid var(--color-ink-700);
+  padding: 6px 10px;
+  text-align: left;
+}
+
+.doc-preview th {
+  background: var(--color-ink-800);
+  color: var(--color-ink-100);
+}
+
+.doc-preview hr {
+  border: none;
+  border-top: 1px solid var(--color-ink-700);
+  margin: 1.4em 0;
+}
+
+/* ------------------------------------------------------------- spinners */
+
+@keyframes ta-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ta-spinner {
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  border: 2px solid rgba(168, 224, 95, 0.25);
+  border-top-color: var(--color-lime-glow);
+  animation: ta-spin 0.7s linear infinite;
+  display: inline-block;
+}
+
+@keyframes ta-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.ta-pulse {
+  animation: ta-pulse 1.6s ease-in-out infinite;
+}
