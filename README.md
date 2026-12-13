@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f0c29,50:302b63,100:24243e&height=220&section=header&text=IRONFRONT&fontSize=60&fontColor=ffffff&animation=fadeIn&fontAlignY=35&desc=x86%20Tank%20Arena%20%E2%80%A2%20Browser%20Game%20%2B%208086%20Assembly%20%2B%20Web%20Assembly%20IDE&descAlignY=55&descSize=18&descColor=93c5fd" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f0c29,50:302b63,100:24243e&height=220&section=header&text=TANK%20ARENA&fontSize=60&fontColor=ffffff&animation=fadeIn&fontAlignY=35&desc=x86%20Tank%20Combat%20%E2%80%A2%20Browser%20Game%20%2B%208086%20Assembly%20%2B%20Web%20Assembly%20IDE&descAlignY=55&descSize=18&descColor=93c5fd" width="100%"/>
 
 <a href="https://git.io/typing-svg">
   <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=24&duration=2600&pause=700&color=818CF8&center=true&vCenter=true&repeat=true&width=800&height=60&lines=Tank+Combat+in+Three+Forms;Zero-Build+Browser+Game;8086+Assembly+for+EMU8086+%2F+DOS;Compile+and+Run+DOS+Inside+the+Browser" alt="Typing SVG" />
@@ -38,7 +38,7 @@
 
 ## 📌 Overview
 
-**Ironfront** is an x86 tank arena that runs in three different environments from one project. You can play it instantly in any modern browser, study and assemble the 8086 version in EMU8086, or use the bundled **Web IDE** to edit, compile and run the DOS build entirely inside the browser, powered by the **v86** WebAssembly emulator booting a FreeDOS floppy image.
+**Tank Arena** is an x86 tank combat game that runs in three different environments from one project. You can play it instantly in any modern browser, study and assemble the 8086 version in EMU8086, or use the bundled **Web IDE** to edit, compile and run the DOS build entirely inside the browser, powered by the **v86** WebAssembly emulator booting a FreeDOS floppy image.
 
 ### 📂 What's in This Repo
 
